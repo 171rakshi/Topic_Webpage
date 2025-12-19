@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+        <h1>webpage</h1>
+        <form action="{% url 'insert_webpage' %}" method="POST">
+            {% csrf_token %}
+            TopicName:
+            {% for TO in QLTO %}
+            <label for="">{{TO.topic_name}}</label>
+            <input type="radio" name="tn" id="tn" value="{{To.topic_name}}">
+            <br>
+            {% endfor %}
+            <input type="submit">
+        </form>
+    </center>
+</body>
+</html>

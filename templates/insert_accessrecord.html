@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+        <h1>insert_accessrecord</h1>
+        <form method="POST">
+            {% csrf_token %}
+            <table>
+                <tr>
+                   <td><label for="n">Name</label></td>
+                    <td><select name="n" id="n">
+                         <option>--SELECT---</option>
+                              {% for WO  in QLWO %}
+                              <option value="{{WO.id}}">{{WO.name}}</option>
+                              {% endfor %}
+                    </select>
+                </td>
+                </tr>
+                <br>
+                <br>
+                <tr>
+                    <td><label for="a">Author</label></td>
+                    <td><input type="text" name="a" id="a"></td>
+                </tr>
+                <br>
+                <br>
+                <tr>
+                    <td><label for="d">Date</label></td>
+                    <td><input type="date" name="d" id="d"></td>
+                </tr>
+                <br>
+                <br>
+                <tr>
+                    <td>
+                        <input type="submit">
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </center>
+</body>
+</html>

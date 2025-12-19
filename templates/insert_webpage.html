@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+        <h1>Webpage</h1>
+        <form method="POST">
+            {% csrf_token %}
+            <table>
+            <tr>
+            <td><label for="tn">TopicName</label></td>
+            <td><select name="tn" id="tn">
+                <option>--SELECT---</option>
+                {% for TO in QLTO %}
+                <option value="{{To.topic_name}}">{{TO.topic_name}}</option>
+                {% endfor %}
+            </select>
+        </td>
+            </tr>
+            <br>
+            <br>
+            <tr>
+            <td><label for="n">Name</label></td>
+            <td><input type="text" name="n" id="n"></td>
+            </tr>
+            <br>
+            <br>
+            <tr>
+            <td><label for="u">Url</label></td>
+            <td><input type='url' name="u" id="u"></td>
+            </tr>
+            <br>
+            <br>
+            <tr>
+            <td>
+            <label for="e">Email</label></td>
+            <td><input type='email' name="e" id="e"></td>
+            </tr>
+            <br>
+            <br>
+            <tr>
+            <td><input type="submit" value="insert_webpage"></td>
+            </tr>
+            </table>
+        </form>
+    </center>
+</body>
+</html>
